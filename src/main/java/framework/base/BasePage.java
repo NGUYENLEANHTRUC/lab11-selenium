@@ -1,11 +1,19 @@
 package framework.base;
 
-import org.openqa.selenium.*;
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.StaleElementReferenceException;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+
 import framework.config.ConfigReader;
-import java.time.Duration;
 
 // Bài 1: Lớp nền tảng chứa các hàm thao tác chung (Explicit Waits)
 public abstract class BasePage {
@@ -61,3 +69,5 @@ public abstract class BasePage {
         return wait.until(ExpectedConditions.visibilityOf(element)).getAttribute(attr);
     }
 }
+
+//test github action
