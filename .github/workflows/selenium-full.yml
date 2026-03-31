@@ -21,10 +21,13 @@ jobs:
           distribution: 'temurin'
           cache: maven
       - name: Run tests
-        run: mvn clean test -Dbrowser=${{ matrix.browser }} -DsuiteXmlFile=testng-smoke.xml
+        # Sửa lại file XML cho đúng với file bạn có trong project (testng-grid.xml)
+        run: mvn clean test "-Dbrowser=${{ matrix.browser }}" "-DsuiteXmlFile=testng-grid.xml"
         env:
-          APP_USERNAME: ${{ secrets.SAUCEDEMO_USERNAME }}
-          APP_PASSWORD: ${{ secrets.SAUCEDEMO_PASSWORD }}
+          # ĐÃ SỬA: Lấy đúng tên Secret bạn đã tạo trên GitHub Settings
+          APP_USERNAME: ${{ secrets.APP_USERNAME }}
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
+          
       - name: Upload Allure results
         if: always()
         uses: actions/upload-artifact@v4
